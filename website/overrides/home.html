@@ -1,0 +1,194 @@
+{#- The home page. -#}
+{% extends "main.html" %}
+{% block htmltitle %}<title>Explana: surface maps of complex surfaces recorded in 3D</title>{% endblock %}
+{% macro picture(name, widths, w, h, alt, sizes, lazy=true) %}
+  <img src="{{ ('assets/images/' ~ name ~ '-' ~ widths[0] ~ '.webp') | url }}"
+    srcset="{% for x in widths %}{{ ('assets/images/' ~ name ~ '-' ~ x ~ '.webp') | url }} {{ x }}w{% if not loop.last %}, {% endif %}{% endfor %}"
+    sizes="{{ sizes }}" width="{{ w }}" height="{{ h }}" alt="{{ alt }}"{% if lazy %} loading="lazy"{% endif %} decoding="async">
+{% endmacro %}
+{% block site_nav %}{% endblock %}
+{% block container %}
+<div class="home" data-md-component="content">
+<a id="__skip" tabindex="-1"></a>
+
+<section class="open" data-frames="{{ 'assets/opening/' | url }}" data-count="73">
+  <div class="open__pin">
+    <div class="open__words">
+      <h1>Explana</h1>
+      <p class="open__line">Surface maps of complex surfaces recorded in 3D</p>
+      <p>One image of the whole surface, laid flat. The lengths and areas of what you draw on it are corrected.</p>
+      {% include "partials/buttons.html" %}
+      {% if config.extra.released %}<p class="small">Free and open source. Windows 10 and 11.</p>{% endif %}
+    </div>
+    <div class="open__stage">
+      <div class="open__picture">
+        <img class="open__still" src="{{ 'assets/images/opening-vault-800.webp' | url }}"
+          srcset="{{ 'assets/images/opening-vault-800.webp' | url }} 800w, {{ 'assets/images/opening-vault-1600.webp' | url }} 1600w"
+          sizes="(max-width: 899px) 94vw, 58vw" width="1600" height="1540" fetchpriority="high"
+          alt="The frescoed umbrella vault of Castel Masegra, recorded in 3D">
+        <canvas width="1200" height="1155" aria-hidden="true"></canvas>
+        <video muted loop playsinline preload="none" width="800" height="770" aria-label="The vault opens and becomes its surface map, then closes again"
+          data-webm="{{ 'assets/videos/opening.webm' | url }}" data-mp4="{{ 'assets/videos/opening.mp4' | url }}"></video>
+        <img class="open__flat" data-src="{{ 'assets/images/opening-map-800.webp' | url }}" width="1600" height="1540" alt="The same vault laid flat: its surface map">
+      </div>
+      <div class="open__scale" aria-hidden="true"><span>3D model</span><i><b></b></i><span>Surface map</span></div>
+      <button type="button" class="open__pause" hidden>Pause</button>
+      <p class="small open__name">Umbrella vault, Castel Masegra</p>
+    </div>
+  </div>
+</section>
+
+<section class="ex-wide part">
+  <h2>What the orthophoto loses</h2>
+  <p class="lead">The same frescoed scene, on a steep part of the vault, at the same scale.</p>
+  <div class="pair">
+    <figure>
+      {{ picture("scene-ortho", [700, 1400], 1400, 677, "In the orthophoto the scene is a thin strip along the edge of the vault", "(max-width: 799px) 94vw, 46vw") }}
+      <figcaption><b>0.007 m²</b> in the orthophoto</figcaption>
+    </figure>
+    <figure>
+      {{ picture("scene-map", [700, 1400], 1400, 677, "On the surface map the whole scene is visible: a landscape with standing figures", "(max-width: 799px) 94vw, 46vw") }}
+      <figcaption><b>0.948 m²</b> drawn on the surface map, corrected</figcaption>
+    </figure>
+  </div>
+
+  <div class="swap" data-swap data-reveal="map">
+    <div class="swap__head">
+      <p>On this barrel vault, about one quarter of the surface does not appear in the orthophoto, mostly inside the lunettes.</p>
+      <div class="choice" role="group" aria-label="Image of the barrel vault">
+        <button type="button" data-show="ortho" aria-pressed="true">Orthophoto</button>
+        <button type="button" data-show="map" aria-pressed="false">Surface map</button>
+      </div>
+    </div>
+    <div class="stack">
+      <div data-layer="map" hidden>{{ picture("barrel-map", [1100, 2200], 2200, 1300, "Surface map of the barrel vault: the lunettes and their windows appear on both sides", "(max-width: 1320px) 94vw, 1240px") }}</div>
+      <div data-layer="ortho">{{ picture("barrel-ortho", [1100, 2200], 2200, 1300, "Orthophoto of the barrel vault: a rectangle, without the lunettes", "(max-width: 1320px) 94vw, 1240px") }}</div>
+    </div>
+    <p class="small">Barrel vault with lunettes. Both images have the same scale and the same center.</p>
+  </div>
+</section>
+
+<section class="part part--sky">
+  <div class="ex-wide">
+    <h2>Draw and measure</h2>
+    <div class="work">
+      <div class="work__screen">
+        {{ picture("app", [1000, 1600, 2518], 2518, 1504, "The window of Explana: a frescoed scene and a rib drawn on the surface map, each with its measure", "(max-width: 999px) 94vw, 70vw") }}
+      </div>
+      <dl class="work__notes">
+        <div class="tone-red"><dt>Frescoed scene <b>0.948 m²</b></dt><dd>Drawn on the flat image. The area is corrected.</dd></div>
+        <div class="tone-blue"><dt>Rib <b>2.922 m</b></dt><dd>A line is followed along the surface, from the springing to the crown.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="ex-wide part">
+  <div class="layers" data-swap>
+    <div class="layers__words">
+      <h2>Distortion you can see</h2>
+      <p>No curved surface like this can be laid flat without distortion. Explana computes it at every point and gives it to you with the image.</p>
+      <div class="choice choice--column" role="group" aria-label="Layer shown on the surface map">
+        <button type="button" data-show="image" aria-pressed="true">Image</button>
+        <button type="button" data-show="area" aria-pressed="false">Area</button>
+        <button type="button" data-show="angle" aria-pressed="false">Angles</button>
+        <button type="button" data-show="resolution" aria-pressed="false">Resolution</button>
+      </div>
+      <div class="legends" aria-live="polite">
+        <div data-for="image"><p>The surface map, with the colors of the original textures.</p></div>
+        <div data-for="area" hidden><p>Where the map is larger (+) or smaller (−) than the surface.</p>
+          <div class="legend legend--both" style="--c:#0B3C8C,#1F6FC4,#4FA3E3,#A3D0F2,#F2F2EE,#F9BC9A,#EE7F50,#D63A2A,#8E1018"><i></i><span>≤ −50</span><span style="left:30%">−20</span><span style="left:50%">0</span><span style="left:70%">+20</span><span>≥ +50</span></div><p class="small">Area distortion, %</p></div>
+        <div data-for="angle" hidden><p>How much angles change on the map.</p>
+          <div class="legend" style="--c:#EFE8F6,#C3A4DD,#9A66C4,#6D2FA3,#3F0A70"><i></i><span>0</span><span style="left:25%">5</span><span style="left:50%">10</span><span style="left:75%">15</span><span>≥ 20</span></div><p class="small">Angle distortion, degrees</p></div>
+        <div data-for="resolution" hidden><p>How large a pixel of the map is on the surface.</p>
+          <div class="legend" style="--c:#FBF1D8,#F0C766,#D9982A,#A86710,#633800"><i></i><span>≤ ×1</span><span style="left:25%">×1.25</span><span style="left:50%">×1.5</span><span style="left:75%">×1.75</span><span>≥ ×2</span></div><p class="small">Times the nominal pixel, averaged over circles of 10 cm radius</p></div>
+      </div>
+      <p><strong>Distortion changes how a drawing looks, not what it measures.</strong></p>
+    </div>
+    <div class="stack">
+      <div class="stack__base">{{ picture("layer-image", [800, 1600], 1600, 1528, "Surface map of the umbrella vault of Castel Masegra", "(max-width: 899px) 94vw, 56vw") }}</div>
+      {% for key, words in [("area", "Area distortion: strongest in the lunettes and along the border"), ("angle", "Angle distortion: strongest in the lunettes and along the border"), ("resolution", "Resolution: nearly the same everywhere")] %}
+        <div data-layer="{{ key }}" hidden>{{ picture("layer-" ~ key, [800], 800, 764, words, "800px") }}</div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="ex-wide part">
+  <h2>It tells you before you start</h2>
+  <p class="lead">Explana checks the model when you open it, and says in plain words what to expect.</p>
+  <div class="answers">
+    <div class="answer answer--ready">
+      <div><img src="{{ 'assets/images/opening-vault-800.webp' | url }}" width="800" height="770" alt="Umbrella vault" loading="lazy" decoding="async"></div>
+      <h3>Ready</h3>
+      <p><strong>Ready to flatten</strong> It will take about a minute.</p>
+    </div>
+    <div class="answer answer--warning">
+      {{ picture("dome-3d", [600, 1200], 1200, 858, "Dome with several openings", "(max-width: 799px) 80vw, 30vw") }}
+      <h3>Ready, with a warning</h3>
+      
+<p><strong>Large holes were closed</strong> 4.474 units² (2.5% of the surface) will be shown as no data. Areas drawn over them include an estimate, shown separately.</p>
+<p><strong>Parts of the map will look strongly stretched</strong> Up to 37% on 95% of the surface. Lengths and areas are corrected.</p>
+
+      <p class="small">Model by A. Farina, published on Sketchfab, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, edited by the authors</p>
+    </div>
+    <div class="answer answer--stop">
+      <img src="{{ 'assets/images/moebius-800.webp' | url }}" width="800" height="484" alt="Möbius strip" loading="lazy" decoding="async">
+      <h3>Cannot be flattened as it is</h3>
+      <p><strong>This surface is twisted</strong> Its front and back are joined, so it has no single side to map. Cut it once across its width in another program, or, if this is a reconstruction error, repair the mesh where front and back meet.</p>
+    </div>
+  </div>
+</section>
+
+<section class="ex-wide part">
+  <h2>From model to drawing</h2>
+  <ol class="steps">
+    <li><b>Open</b> an OBJ model with its texture images.</li>
+    <li><b>Check</b> what Explana found, and how much distortion to expect.</li>
+    <li><b>Flatten</b> the surface in a single step.</li>
+    <li><b>Draw and export</b> to DXF, Excel, PDF report, image or 3D model.</li>
+  </ol>
+</section>
+
+<section class="ex-wide part" data-swap>
+  <div class="swap__head">
+    <h2>Vaults, domes, reliefs</h2>
+    <div class="choice" role="group" aria-label="What is shown of the three surfaces">
+      <button type="button" data-show="solid" aria-pressed="true">3D model</button>
+      <button type="button" data-show="map" aria-pressed="false">Surface map</button>
+    </div>
+  </div>
+  <div class="three">
+    <figure>
+      <div class="stack"><div data-layer="solid">{{ picture("barrel-3d", [600, 1200], 1200, 655, "Barrel vault with lunettes, 3D model", "(max-width: 799px) 94vw, 30vw") }}</div>
+      <div data-layer="map" hidden>{{ picture("barrel-map", [1100], 2200, 1300, "Barrel vault with lunettes, surface map", "30vw") }}</div></div>
+      <figcaption>Barrel vault with lunettes</figcaption>
+    </figure>
+    <figure>
+      <div class="stack"><div data-layer="solid">{{ picture("relief-3d", [600, 1200], 1200, 1113, "Carved relief with the head of a lion, 3D model", "(max-width: 799px) 94vw, 30vw") }}</div>
+      <div data-layer="map" hidden>{{ picture("relief-map", [600, 1200], 1200, 784, "Carved relief, surface map", "(max-width: 799px) 94vw, 30vw") }}</div></div>
+      <figcaption>Carved relief</figcaption>
+    </figure>
+    <figure>
+      <div class="stack"><div data-layer="solid">{{ picture("dome-3d", [600, 1200], 1200, 858, "Dome, 3D model", "(max-width: 799px) 94vw, 30vw") }}</div>
+      <div data-layer="map" hidden>{{ picture("dome-map", [600, 1200], 1200, 1203, "Dome, surface map", "(max-width: 799px) 94vw, 30vw") }}</div></div>
+      <figcaption>Dome <span class="small">Model by A. Farina, published on Sketchfab, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, edited by the authors</span></figcaption>
+    </figure>
+  </div>
+  {% if config.extra.released and config.extra.doi %}<p>More examples and results in the paper.</p>{% endif %}
+</section>
+
+<section class="part part--sky" id="paper">
+  <div class="ex-wide paper">
+    <div>
+      <h2>Paper</h2>
+      <p class="paper__title">Explana: seeing and measuring complex heritage surfaces in a single 2D image</p>
+      <p>Luigi Barazzetti, Politecnico di Milano<br>Wendy Rose, Freelance Conservator</p>
+      <p>{% include "partials/status.html" %}</p>
+      <p class="paper__before">Previous work: Barazzetti L., Previtali M., Rose W. (2024). Flattening complex architectural surfaces: photogrammetric 3D models converted into 2D maps. ISPRS Archives, XLVIII-2/W4-2024, 33–40. <a href="https://doi.org/10.5194/isprs-archives-XLVIII-2-W4-2024-33-2024">doi:10.5194/isprs-archives-XLVIII-2-W4-2024-33-2024</a></p>
+    </div>
+    {% include "partials/bibtex.html" %}
+  </div>
+</section>
+</div>
+{% endblock %}

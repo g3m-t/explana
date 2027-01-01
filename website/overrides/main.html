@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block extrahead %}
+  <link rel="preload" href="{{ 'assets/fonts/instrument-sans-latin-wght-normal.woff2' | url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="apple-touch-icon" href="{{ 'assets/images/icon-180.png' | url }}">
+  {% set name = "Explana" if page.is_homepage else page.title ~ " - Explana" %}
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ name | striptags | e }}">
+  <meta property="og:description" content="{{ (page.meta.description if page.meta and page.meta.description else config.site_description) | e }}">
+  <meta property="og:image" content="{{ config.site_url }}assets/images/social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A frescoed vault in 3D and the same vault laid flat as a surface map">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#ffffff">
+{% endblock %}
+{% block content %}
+  {% include "partials/content.html" %}
+{% endblock %}

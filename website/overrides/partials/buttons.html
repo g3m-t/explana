@@ -1,0 +1,6 @@
+<div class="ex-buttons">
+  {% set label, address, kind = "Download for Windows", config.extra.download_url, "main" %}{% include "partials/button.html" %}
+  {% set label, address, kind = "Source code", config.extra.source_url, "line" %}{% include "partials/button.html" %}
+  {% set label, address, kind = "Paper", ("https://doi.org/" ~ config.extra.doi) if config.extra.doi else "", "line" %}{% include "partials/button.html" %}
+</div>
+{% if not config.extra.released %}<p>The paper and the software will be available soon.</p>{% endif %}

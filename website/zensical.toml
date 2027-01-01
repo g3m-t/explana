@@ -1,0 +1,50 @@
+# ---------------------------------------------------------------------------------------------------
+# THE SWITCH. These are the only lines to change when Explana is published.
+# While released = false the buttons Download, Source code and Paper are shown off, with "Coming soon".
+# With released = true each one becomes a link to its address below; one without an address stays "Coming soon".
+# ---------------------------------------------------------------------------------------------------
+[project]
+site_url = "https://g3m-t.github.io/explana/"         # address of the site, with the final /
+site_name = "Explana"
+site_description = "Surface maps of complex surfaces recorded in 3D: the whole surface in one flat image, with corrected lengths and areas."
+extra_css = ["stylesheets/explana.css"]
+extra_javascript = ["javascripts/explana.js"]
+nav = [
+  { "Home" = "index.md" },
+  { "How it works" = "how-it-works.md" },
+  { "Data" = "data.md" },
+  { "Paper" = "paper.md" },
+]
+
+[project.extra]
+released = false
+source_url = "https://github.com/g3m-t/explana"      # repository
+download_url = ""                                     # the zip file for Windows
+doi = ""                                              # of the paper, e.g. 10.1016/j.daach.2027.e00000
+
+# --- the rest of the site ----------------------------------------------------------------------------
+generator = false
+homepage = "."
+
+[project.theme]
+language = "en"
+custom_dir = "overrides"
+font = false                                          # the letters are in docs/assets/fonts: nothing comes from outside
+favicon = "assets/favicon.ico"
+logo = "assets/images/icon-256.png"
+features = ["content.code.copy", "navigation.footer", "navigation.top", "toc.follow"]
+
+[project.theme.palette]
+scheme = "default"
+primary = "custom"
+accent = "custom"
+
+[project.markdown_extensions]
+admonition = {}
+attr_list = {}
+md_in_html = {}
+tables = {}
+toc.permalink = true
+pymdownx.details = {}
+pymdownx.superfences = {}
+pymdownx.highlight = {}

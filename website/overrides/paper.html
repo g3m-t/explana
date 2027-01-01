@@ -1,0 +1,9 @@
+{#- The page Paper: [[status]], [[bibtex]] and [[license]] follow the switch of zensical.toml. -#}
+{% extends "main.html" %}
+{% block content %}
+  {% set status %}{% include "partials/status.html" %}{% endset %}
+  {% set bibtex %}{% include "partials/bibtex.html" %}{% endset %}
+  {% set license %}{% include "partials/license.html" %}{% endset %}
+  {% set buttons %}{% include "partials/buttons.html" %}{% endset %}
+  {{ page.content | replace("</h1>", "</h1>" ~ buttons) | replace("[[status]]", status) | replace("[[license]]", license) | replace("<p>[[bibtex]]</p>", bibtex) | safe }}
+{% endblock %}

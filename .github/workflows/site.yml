@@ -1,0 +1,34 @@
+# Builds the site and publishes it with GitHub Pages. It starts only by hand: Actions > Site > Run workflow.
+# Before the first time: Settings > Pages > Source: GitHub Actions.
+name: Site
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: website
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: zensical build --clean
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: website/site
+      - id: pages
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,21 @@
+{#- Own header: name, pages in line on a wide screen, the drawer of the theme on a narrow one. -#}
+<header class="md-header ex-header" data-md-component="header">
+  <nav class="md-header__inner ex-header__inner" aria-label="{{ lang.t('header') }}">
+    <a href="{{ '.' | url }}" class="ex-name" aria-label="Explana, home" data-md-component="logo">
+      <img src="{{ config.theme.logo | url }}" alt="" width="32" height="32">Explana
+    </a>
+    <ul class="ex-pages">
+      {% for item in nav.items %}
+        {% if not loop.first %}
+          <li><a href="{{ item.url | url }}"{% if item.active %} aria-current="page"{% endif %}>{{ item.title }}</a></li>
+        {% endif %}
+      {% endfor %}
+    </ul>
+    <button type="button" class="ex-menu" aria-expanded="false" aria-controls="ex-drawer">Menu</button>
+  </nav>
+  <ul class="ex-drawer" id="ex-drawer" hidden>
+    {% for item in nav.items %}
+      <li><a href="{{ item.url | url }}"{% if item.active %} aria-current="page"{% endif %}>{{ item.title }}</a></li>
+    {% endfor %}
+  </ul>
+</header>

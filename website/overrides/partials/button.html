@@ -1,0 +1,6 @@
+{#- A button that depends on the switch of zensical.toml. Set before: label, address, kind ("main" or "line"), extra (attributes). -#}
+{% if config.extra.released and address %}
+  <a class="ex-button ex-button--{{ kind }}" href="{{ address }}">{{ label }}</a>
+{% else %}
+  <span class="ex-button ex-button--off" role="link" aria-disabled="true">{{ label }}<small>Coming soon</small></span>
+{% endif %}
